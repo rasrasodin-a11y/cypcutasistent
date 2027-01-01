@@ -1,6 +1,64 @@
-/* ===== MOBILE ADAPTATION ===== */
-/* Target: screens < 768px (phones in portrait) */
+/* ===== MOBILE ADAPTATION - AGGRESSIVE SCROLL FIX ===== */
 
+/* Remove ALL constraints at ALL widths first, then re-apply for desktop */
+html, body {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  height: auto !important;
+  min-height: 100vh !important;
+}
+
+/* NUCLEAR OPTION: Force ALL containers to not clip */
+#root {
+  overflow: visible !important;
+  height: auto !important;
+  min-height: 100vh !important;
+}
+
+/* Desktop: constrain back to fixed window */
+@media (min-width: 769px) {
+  .app {
+    height: 100vh !important;
+    overflow: hidden !important;
+  }
+  .modal-overlay {
+    position: fixed !important;
+    overflow: hidden !important;
+    height: 100vh !important;
+  }
+  .cypcut-modal {
+    height: 85vh !important;
+    max-height: 800px !important;
+    overflow: hidden !important;
+  }
+  .modal-body {
+    overflow: hidden !important;
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+  }
+  .tab-content {
+    overflow: hidden !important;
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+  }
+  .tabpane {
+    overflow: hidden !important;
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+  }
+  .cutting-tab,
+  .piercing-tab,
+  .alignment-tab,
+  .settings-tab {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    height: 100% !important;
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+  }
+}
+
+/* ===== MOBILE STYLES ===== */
 @media (max-width: 768px) {
   /* --- Base --- */
   :root {
@@ -13,6 +71,8 @@
     overflow-y: auto !important;
     overflow-x: hidden !important;
     height: auto !important;
+    min-height: 100vh !important;
+    max-height: none !important;
     position: static !important;
   }
 
@@ -20,9 +80,19 @@
     font-size: 14px;
     -webkit-font-smoothing: antialiased;
     overflow: visible !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
     height: auto !important;
-    min-height: 100% !important;
+    min-height: 100vh !important;
+    max-height: none !important;
     position: static !important;
+  }
+
+  #root {
+    overflow: visible !important;
+    height: auto !important;
+    min-height: 100vh !important;
+    max-height: none !important;
   }
 
   /* --- App layout — allow full page scroll --- */
@@ -30,31 +100,38 @@
     padding: 4px;
     gap: 4px;
     height: auto !important;
-    min-height: 100dvh !important;
+    min-height: 100vh !important;
+    max-height: none !important;
     overflow: visible !important;
     position: static !important;
+    display: block !important;
   }
 
   /* --- Modal — full page scroll --- */
   .modal-overlay {
-    position: relative !important;
+    position: static !important;
     overflow: visible !important;
     height: auto !important;
-    min-height: 100dvh !important;
-    align-items: flex-start !important;
+    min-height: 100vh !important;
+    max-height: none !important;
+    display: block !important;
+    align-items: stretch !important;
     -webkit-overflow-scrolling: touch !important;
+    background: none !important;
   }
 
   .cypcut-modal {
-    width: 100vw !important;
-    max-width: 100vw !important;
+    width: 100% !important;
+    max-width: 100% !important;
     height: auto !important;
-    min-height: 100dvh !important;
+    min-height: 100vh !important;
     max-height: none !important;
     border-radius: 0 !important;
     border: none !important;
     overflow: visible !important;
-    position: relative !important;
+    position: static !important;
+    display: block !important;
+    box-shadow: none !important;
   }
 
   .modal-titlebar {
@@ -62,7 +139,8 @@
     font-size: 15px;
     position: sticky;
     top: 0;
-    z-index: 10;
+    z-index: 100;
+    background: var(--panel2);
   }
 
   .modal-body {
@@ -72,6 +150,8 @@
     flex: none !important;
     height: auto !important;
     min-height: 0 !important;
+    max-height: none !important;
+    display: block !important;
   }
 
   /* --- Override overflow hidden from base CSS --- */
@@ -80,6 +160,8 @@
     flex: none !important;
     min-height: auto !important;
     height: auto !important;
+    max-height: none !important;
+    display: block !important;
   }
 
   .tabpane {
@@ -87,6 +169,8 @@
     flex: none !important;
     min-height: auto !important;
     height: auto !important;
+    max-height: none !important;
+    display: block !important;
   }
 
   /* --- Filter bar --- */
@@ -187,11 +271,14 @@
   /* --- Cutting tab --- */
   .cutting-tab {
     padding: 6px;
+    overflow: visible !important;
     overflow-y: visible !important;
     overflow-x: hidden !important;
     height: auto !important;
+    max-height: none !important;
     flex: none !important;
     min-height: 0 !important;
+    display: block !important;
   }
 
   .fields-grid {
@@ -231,11 +318,14 @@
   .piercing-tab {
     padding: 6px;
     gap: 6px;
+    overflow: visible !important;
     overflow-y: visible !important;
     overflow-x: hidden !important;
     height: auto !important;
+    max-height: none !important;
     flex: none !important;
     min-height: 0 !important;
+    display: block !important;
   }
 
   .mode-selector {
@@ -339,11 +429,14 @@
   .alignment-tab {
     padding: 6px;
     gap: 8px;
+    overflow: visible !important;
     overflow-y: visible !important;
     overflow-x: hidden !important;
     height: auto !important;
+    max-height: none !important;
     flex: none !important;
     min-height: 0 !important;
+    display: block !important;
   }
 
   .alignment-header h3 {
@@ -356,6 +449,7 @@
 
   .alignment-image {
     max-height: 250px;
+    max-width: 100%;
   }
 
   .alignment-instructions h4 {
@@ -370,11 +464,14 @@
   /* --- Settings tab --- */
   .settings-tab {
     padding: 8px;
+    overflow: visible !important;
     overflow-y: visible !important;
     overflow-x: hidden !important;
     height: auto !important;
+    max-height: none !important;
     flex: none !important;
     min-height: 0 !important;
+    display: block !important;
   }
 
   .settings-section {
@@ -475,7 +572,7 @@
 @media (max-width: 768px) and (orientation: landscape) {
   .cypcut-modal {
     height: auto !important;
-    min-height: 100dvh !important;
+    min-height: 100vh !important;
     max-height: none !important;
   }
 
