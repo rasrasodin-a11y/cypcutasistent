@@ -4,136 +4,60 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
     <title>CypCut — Настр. парам. слоя</title>
-    <script type="module" crossorigin src="./assets/index-D_0w7z9T.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BMkhZOOB.css">
+    <link rel="stylesheet" href="./assets/index-BMkhZOOB.css">
     <link rel="stylesheet" href="./assets/mobile.css">
-    <style>
-      /* AGGRESSIVE mobile scroll fix - overrides ALL constraints */
-      @media (max-width: 768px) {
-        html, body {
-          overflow: visible !important;
-          overflow-y: scroll !important;
-          overflow-x: hidden !important;
-          height: auto !important;
-          min-height: 100vh !important;
-          position: static !important;
-          -webkit-overflow-scrolling: touch !important;
-        }
-        #root {
-          overflow: visible !important;
-          height: auto !important;
-          min-height: 100vh !important;
-        }
-        .app {
-          overflow: visible !important;
-          height: auto !important;
-          min-height: 100vh !important;
-          position: static !important;
-          display: block !important;
-        }
-        .modal-overlay {
-          position: static !important;
-          overflow: visible !important;
-          height: auto !important;
-          min-height: 100vh !important;
-          display: block !important;
-          background: none !important;
-        }
-        .cypcut-modal {
-          position: static !important;
-          overflow: visible !important;
-          height: auto !important;
-          max-height: none !important;
-          width: 100% !important;
-          max-width: 100% !important;
-          display: block !important;
-          box-shadow: none !important;
-          border: none !important;
-        }
-        .modal-titlebar {
-          position: sticky !important;
-          top: 0 !important;
-          z-index: 100 !important;
-        }
-        .modal-body {
-          overflow: visible !important;
-          height: auto !important;
-          display: block !important;
-          flex: none !important;
-        }
-        .tab-content {
-          overflow: visible !important;
-          height: auto !important;
-          display: block !important;
-          flex: none !important;
-        }
-        .tabpane {
-          overflow: visible !important;
-          height: auto !important;
-          display: block !important;
-          flex: none !important;
-        }
-        .cutting-tab,
-        .piercing-tab,
-        .alignment-tab,
-        .settings-tab {
-          overflow: visible !important;
-          overflow-y: visible !important;
-          height: auto !important;
-          max-height: none !important;
-          flex: none !important;
-          display: block !important;
-        }
-      }
-    </style>
   </head>
   <body>
     <div id="root"></div>
+    <script type="module" src="./assets/index-D_0w7z9T.js"></script>
     <script>
-      // Mobile: aggressively remove ALL overflow/height constraints
+      // Mobile scroll fix: remove inline style constraints from React containers
       (function() {
-        if (window.innerWidth > 768) return;
-        
+        function isMobile() { return window.innerWidth <= 768; }
+        if (!isMobile()) return;
+
         var selectors = [
-          'html', 'body', '#root',
           '.app', '.modal-overlay', '.cypcut-modal', '.modal-body',
           '.tab-content', '.tabpane',
           '.cutting-tab', '.piercing-tab', '.alignment-tab', '.settings-tab'
         ];
-        
+
         function fixScroll() {
           for (var s = 0; s < selectors.length; s++) {
             var els = document.querySelectorAll(selectors[s]);
             for (var i = 0; i < els.length; i++) {
+              els[i].style.cssText = '';
               els[i].style.setProperty('overflow', 'visible', 'important');
               els[i].style.setProperty('overflow-y', 'visible', 'important');
-              els[i].style.setProperty('overflow-x', 'hidden', 'important');
               els[i].style.setProperty('height', 'auto', 'important');
               els[i].style.setProperty('max-height', 'none', 'important');
               els[i].style.setProperty('min-height', '0', 'important');
               els[i].style.setProperty('flex', 'none', 'important');
               els[i].style.setProperty('position', 'static', 'important');
+              els[i].style.setProperty('display', 'block', 'important');
             }
           }
         }
-        
-        // Run immediately
-        fixScroll();
-        
-        // Watch for DOM changes (React re-renders)
+
+        // Run after React renders
+        var timer = setInterval(function() {
+          if (document.querySelector('.app')) {
+            clearInterval(timer);
+            fixScroll();
+          }
+        }, 50);
+
+        // Also watch DOM for re-renders (but only childList, not attributes - avoids infinite loop)
         var observer = new MutationObserver(function() {
           fixScroll();
         });
-        observer.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['style'] });
-        
-        // Also on resize
+        observer.observe(document.getElementById('root'), { childList: true, subtree: true });
+
         window.addEventListener('resize', function() {
-          if (window.innerWidth <= 768) fixScroll();
+          if (isMobile()) fixScroll();
         });
-        
-        // Also on orientation change
         window.addEventListener('orientationchange', function() {
-          setTimeout(fixScroll, 100);
+          setTimeout(fixScroll, 200);
         });
       })();
     </script>
