@@ -384,13 +384,40 @@ html, body {
     gap: 1px;
   }
 
+  .stage-fields .field {
+    display: grid !important;
+    grid-template-columns: 1fr 80px !important;
+    align-items: center !important;
+    gap: 4px !important;
+    padding: 4px 6px !important;
+    flex-direction: unset !important;
+  }
+
   .stage-fields .field-label {
-    font-size: 11px;
+    font-size: 12px;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .stage-fields .field-value {
+    display: flex;
+    align-items: center;
+    gap: 3px;
   }
 
   .stage-fields .field-value input {
     font-size: 16px;
-    height: 36px;
+    height: 32px;
+    width: 100%;
+    text-align: center;
+  }
+
+  .stage-fields .field-unit {
+    font-size: 11px;
+    min-width: 30px;
+    text-align: left;
   }
 
   /* --- Saved items --- */
@@ -565,6 +592,10 @@ html, body {
 
   .stage-fields {
     grid-template-columns: 1fr;
+  }
+
+  .stage-fields .field {
+    grid-template-columns: 1fr 70px;
   }
 }
 
