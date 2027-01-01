@@ -1,6 +1,3 @@
-/* Hide pierce mode selector buttons */
-.mode-selector { display: none !important; }
-
 /* ===== MOBILE ADAPTATION - AGGRESSIVE SCROLL FIX ===== */
 
 /* Remove ALL constraints at ALL widths first, then re-apply for desktop */

@@ -4,40 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
     <title>CypCut — Настр. парам. слоя</title>
-    <link rel="stylesheet" href="./assets/index-BMkhZOOB.css?v=6">
-    <link rel="stylesheet" href="./assets/mobile.css?v=7">
+    <link rel="stylesheet" href="./assets/index-BMkhZOOB.css?v=5">
+    <link rel="stylesheet" href="./assets/mobile.css?v=5">
   </head>
   <body>
     <div id="root"></div>
-    <script src="./assets/index-D_0w7z9T.js?v=6"></script>
+    <a href="./download.html" id="dl-link" style="position:fixed;bottom:8px;right:8px;z-index:9999;background:linear-gradient(#4a90d9,#2565ae);color:#fff;padding:8px 16px;border-radius:3px;font-size:13px;font-weight:600;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">Скачать приложение</a>
+    <script src="./assets/index-D_0w7z9T.js?v=5"></script>
     <script>
-      // Inject download button into titlebar
-      (function() {
-        function injectDownloadBtn() {
-          var titlebar = document.querySelector('.modal-titlebar');
-          if (!titlebar) return false;
-          if (titlebar.querySelector('.dl-btn')) return true;
-
-          var btn = document.createElement('a');
-          btn.href = './download.html';
-          btn.className = 'dl-btn';
-          btn.textContent = '📥 Скачать';
-          btn.style.cssText = 'color:#fff;background:linear-gradient(#4a90d9,#2565ae);padding:2px 10px;border-radius:3px;font-size:11px;font-weight:700;text-decoration:none;margin-left:auto;white-space:nowrap;flex-shrink:0';
-          btn.onmouseenter = function() { btn.style.background = 'linear-gradient(#5aa0e9,#3575be)'; };
-          btn.onmouseleave = function() { btn.style.background = 'linear-gradient(#4a90d9,#2565ae)'; };
-          titlebar.appendChild(btn);
-          return true;
-        }
-
-        var attempts = 0;
-        var timer = setInterval(function() {
-          attempts++;
-          if (injectDownloadBtn() || attempts > 200) {
-            clearInterval(timer);
-          }
-        }, 50);
-      })();
-
       // Mobile scroll fix
       (function() {
         function isMobile() { return window.innerWidth <= 768; }
@@ -66,6 +40,7 @@
           }
         }
 
+        // Run after React renders
         var attempts = 0;
         var timer = setInterval(function() {
           attempts++;
@@ -75,6 +50,7 @@
           }
         }, 50);
 
+        // Watch for DOM changes
         var observer = new MutationObserver(function() {
           fixScroll();
         });
