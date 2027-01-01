@@ -10,5 +10,30 @@
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      // Mobile: force page scroll by removing overflow/height constraints
+      (function() {
+        if (window.innerWidth > 768) return;
+        function fixScroll() {
+          var els = document.querySelectorAll(
+            '.app,.modal-overlay,.cypcut-modal,.modal-body,' +
+            '.tab-content,.tabpane,.cutting-tab,.piercing-tab,' +
+            '.alignment-tab,.settings-tab'
+          );
+          for (var i = 0; i < els.length; i++) {
+            els[i].style.setProperty('overflow', 'visible', 'important');
+            els[i].style.setProperty('overflow-y', 'visible', 'important');
+            els[i].style.setProperty('height', 'auto', 'important');
+            els[i].style.setProperty('max-height', 'none', 'important');
+            els[i].style.setProperty('flex', 'none', 'important');
+          }
+        }
+        var observer = new MutationObserver(fixScroll);
+        observer.observe(document.body, { childList: true, subtree: true });
+        window.addEventListener('resize', function() {
+          if (window.innerWidth <= 768) fixScroll();
+        });
+      })();
+    </script>
   </body>
 </html>
