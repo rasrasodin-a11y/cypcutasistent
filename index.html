@@ -4,12 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
     <title>CypCut — Настр. парам. слоя</title>
-    <link rel="stylesheet" href="./assets/index-BMkhZOOB.css?v=7">
-    <link rel="stylesheet" href="./assets/mobile.css?v=7">
+    <link rel="stylesheet" href="./assets/index-BMkhZOOB.css?v=8">
+    <link rel="stylesheet" href="./assets/mobile.css?v=8">
   </head>
   <body>
     <div id="root"></div>
-    <script src="./assets/index-D_0w7z9T.js?v=7"></script>
+    <script src="./assets/index-D_0w7z9T.js?v=8"></script>
     <script>
       // Inject download button into titlebar
       (function() {
@@ -36,6 +36,20 @@
             clearInterval(timer);
           }
         }, 50);
+      })();
+
+      // Hide pierce mode buttons via JS (more reliable than CSS)
+      (function() {
+        function hidePierceButtons() {
+          var els = document.querySelectorAll('.mode-selector, .mode-buttons');
+          for (var i = 0; i < els.length; i++) {
+            els[i].style.setProperty('display', 'none', 'important');
+          }
+        }
+
+        hidePierceButtons();
+        var observer = new MutationObserver(hidePierceButtons);
+        observer.observe(document.getElementById('root'), { childList: true, subtree: true });
       })();
 
       // Mobile scroll fix
