@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rasrasodin-a11y.github.io/cypcutasistent/sitemap.xml
