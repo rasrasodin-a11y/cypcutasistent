@@ -7,80 +7,8 @@
     <script type="module" crossorigin src="./assets/index-D_0w7z9T.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-BMkhZOOB.css">
     <link rel="stylesheet" href="./assets/mobile.css">
-    <style>
-      /* Force full page scroll on mobile - overrides everything */
-      @media (max-width: 768px) {
-        html, body {
-          overflow: visible !important;
-          height: auto !important;
-          min-height: 100% !important;
-          position: static !important;
-        }
-        .app {
-          overflow: visible !important;
-          height: auto !important;
-          min-height: 100dvh !important;
-          position: static !important;
-        }
-        .modal-overlay {
-          position: relative !important;
-          overflow: visible !important;
-          height: auto !important;
-          min-height: 100dvh !important;
-        }
-        .cypcut-modal {
-          position: relative !important;
-          overflow: visible !important;
-          height: auto !important;
-          max-height: none !important;
-          width: 100% !important;
-          max-width: 100% !important;
-        }
-        .modal-body,
-        .tab-content,
-        .tabpane,
-        .cutting-tab,
-        .piercing-tab,
-        .alignment-tab,
-        .settings-tab {
-          overflow: visible !important;
-          height: auto !important;
-          max-height: none !important;
-          flex: none !important;
-          min-height: 0 !important;
-        }
-      }
-    </style>
   </head>
   <body>
     <div id="root"></div>
-    <script>
-      // Aggressively remove overflow/height constraints on mobile
-      (function() {
-        if (window.innerWidth > 768) return;
-        
-        function fixScroll() {
-          var els = document.querySelectorAll('.app, .modal-overlay, .cypcut-modal, .modal-body, .tab-content, .tabpane, .cutting-tab, .piercing-tab, .alignment-tab, .settings-tab');
-          for (var i = 0; i < els.length; i++) {
-            els[i].style.setProperty('overflow', 'visible', 'important');
-            els[i].style.setProperty('overflow-y', 'visible', 'important');
-            els[i].style.setProperty('height', 'auto', 'important');
-            els[i].style.setProperty('max-height', 'none', 'important');
-            els[i].style.setProperty('flex', 'none', 'important');
-          }
-        }
-        
-        // Run after React renders
-        var observer = new MutationObserver(function() {
-          fixScroll();
-        });
-        observer.observe(document.body, { childList: true, subtree: true });
-        
-        // Also fix on resize
-        window.addEventListener('resize', function() {
-          if (window.innerWidth <= 768) fixScroll();
-        });
-      })();
-    </script>
   </body>
 </html>
